@@ -85,6 +85,21 @@ This ADR lists those choices, so nobody undoes one by accident.
 - **The environments are one list** in the styles package (`environments`, `environmentOrder`), re-exported by
   both frameworks.
 
+### App shell
+
+- **Landmarks:** the rail and the sidebar each hold a `<nav>` with a name ("Main", and for example
+  "Application"), the breadcrumb is a `<nav>` named "Breadcrumb", the page is the `<main>`, and the page
+  header's title is the `<h1>`.
+- **The current page is `aria-current="page"`**, which also styles it. That is what Angular's
+  `routerLinkActive` sets (`ariaCurrentWhenActive="page"`), so the components need no router. In React,
+  `current` sets it, and React Aria's `RouterProvider` lets the links navigate.
+- **Rail items have only an icon.** Their label is their name and shows as a tooltip on the right. A tooltip
+  that repeats the name is not also added as a description, so screen readers say it once (this holds for any
+  tooltip).
+- **The sidebar collapses.** The toggle in the rail hides and shows it. Below 1024px it starts closed and opens
+  over the page. Escape, a click on the page or a click on a link in it closes it again, and Escape gives focus
+  back to the toggle.
+
 ### Feedback
 
 - **Status is never colour only.** A status badge always has its glyph and label. The statuses

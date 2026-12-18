@@ -35,4 +35,16 @@ import { FfButton, FfFormField, FfTextInput } from '@frankframework/ui-angular';
 Form controls work with Angular forms (`formControlName`, `ngModel`) and with two-way binding (`[(value)]`,
 `[(checked)]`). Each component's source starts with a usage example.
 
+### Links and the router
+
+The library does not depend on the router. Nav items, rail items and breadcrumb links are plain `<a>` elements,
+so `routerLink` works on them. The current page is marked with `aria-current="page"`, which `routerLinkActive`
+sets for you:
+
+```html
+<a ff-nav-item routerLink="certificates" routerLinkActive="" ariaCurrentWhenActive="page">
+  <svg lucideShieldCheck></svg> Certificates
+</a>
+```
+
 More: https://github.com/frankframework/ui-components

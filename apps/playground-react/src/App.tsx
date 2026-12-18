@@ -1,6 +1,40 @@
 import { useState } from 'react';
-import { ArrowRight, Check, ChevronDown, Download, Inbox, RotateCcw, Settings, Trash, Upload } from 'lucide-react';
 import {
+  Activity,
+  ArrowRight,
+  Check,
+  ChevronDown,
+  Download,
+  ExternalLink,
+  FileCode,
+  Inbox,
+  KeyRound,
+  Layers,
+  LayoutGrid,
+  LogOut,
+  Plus,
+  RotateCcw,
+  Settings,
+  ShieldCheck,
+  SlidersHorizontal,
+  Trash,
+  Upload,
+} from 'lucide-react';
+import {
+  AppLayout,
+  AppLogo,
+  AppRail,
+  Breadcrumb,
+  BreadcrumbItem,
+  NavItem,
+  PageHeader,
+  RailItem,
+  Sidebar,
+  SidebarApp,
+  SidebarBack,
+  SidebarDivider,
+  SidebarNav,
+  SidebarToggle,
   environmentOrder,
   EnvChip,
   EnvStripe,
@@ -833,6 +867,147 @@ export function App() {
               <EnvVersion label="Configuration">1.0.4</EnvVersion>
               <EnvVersion label="Framework">10.2</EnvVersion>
             </EnvSummary>
+          </div>
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-4">
+        <header className="flex flex-col gap-1">
+          <h2 className="font-heading text-title-section">App shell</h2>
+          <p className="text-body text-secondary">
+            The frame of an app: the env stripe, the app rail with the main sections (their names show as tooltips), the
+            sidebar with the pages of the current app, and the page header. Below 1024px the sidebar starts closed and
+            opens over the page.
+          </p>
+        </header>
+        <div id="app-shell" className="h-[600px] w-[896px] overflow-hidden rounded-lg border border-default">
+          <AppLayout
+            environment="test"
+            rail={
+              <AppRail
+                brand={
+                  <a href="#app-shell" aria-label="Home">
+                    <AppLogo product="frank" />
+                  </a>
+                }
+                bottom={
+                  <>
+                    <SidebarToggle />
+                    <RailItem label="Log out">
+                      <LogOut />
+                    </RailItem>
+                  </>
+                }
+              >
+                <RailItem label="Applications" href="#app-shell" current>
+                  <LayoutGrid />
+                </RailItem>
+                <RailItem label="Monitoring" href="#app-shell">
+                  <Activity />
+                </RailItem>
+                <RailItem label="Settings" href="#app-shell">
+                  <Settings />
+                </RailItem>
+              </AppRail>
+            }
+            sidebar={
+              <Sidebar>
+                <SidebarBack href="#app-shell">Applications</SidebarBack>
+                <SidebarApp name="Documenten2Archief" />
+                <SidebarDivider />
+                <SidebarNav label="Application">
+                  <NavItem href="#app-shell" current>
+                    <Layers />
+                    Environments
+                  </NavItem>
+                  <NavItem href="#app-shell">
+                    <KeyRound />
+                    Secret aliases
+                  </NavItem>
+                  <NavItem href="#app-shell">
+                    <ShieldCheck />
+                    Certificates
+                  </NavItem>
+                  <NavItem href="#app-shell">
+                    <SlidersHorizontal />
+                    Properties
+                  </NavItem>
+                  <NavItem href="#app-shell">
+                    <FileCode />
+                    Configurations
+                  </NavItem>
+                  <NavItem href="#app-shell">
+                    <Settings />
+                    Settings
+                  </NavItem>
+                </SidebarNav>
+              </Sidebar>
+            }
+          >
+            <div className="flex flex-col gap-6 p-8">
+              <PageHeader
+                title="Test"
+                breadcrumb={
+                  <Breadcrumb>
+                    <BreadcrumbItem href="#app-shell">Applications</BreadcrumbItem>
+                    <BreadcrumbItem href="#app-shell">Documenten2Archief</BreadcrumbItem>
+                    <BreadcrumbItem>Test</BreadcrumbItem>
+                  </Breadcrumb>
+                }
+                before={<EnvChip environment="test" size="md" />}
+                after={<StatusBadge status="needs-attention" size="md" />}
+                actions={
+                  <>
+                    <Button variant="secondary">
+                      <RotateCcw />
+                      Restart
+                    </Button>
+                    <Button variant="secondary">
+                      Console
+                      <ExternalLink />
+                    </Button>
+                  </>
+                }
+              />
+              <EnvSummary
+                className="rounded-lg border border-default bg-surface"
+                environment="test"
+                status="needs-attention"
+              >
+                <EnvVersion label="Configuration">1.1.0</EnvVersion>
+                <EnvVersion label="Framework">10.3</EnvVersion>
+              </EnvSummary>
+            </div>
+          </AppLayout>
+        </div>
+        <div id="page-headers" className="flex w-[896px] flex-col gap-8 p-1">
+          <PageHeader
+            title="Applications"
+            description="2 applications"
+            actions={
+              <Button>
+                <Plus />
+                Create application
+              </Button>
+            }
+          />
+          <PageHeader
+            title="Documenten2Archief"
+            description="Frank!Framework"
+            breadcrumb={
+              <Breadcrumb>
+                <BreadcrumbItem href="#page-headers">Applications</BreadcrumbItem>
+                <BreadcrumbItem>Documenten2Archief</BreadcrumbItem>
+              </Breadcrumb>
+            }
+          />
+          <div className="flex items-center gap-3">
+            <AppLogo product="framework" />
+            <AppLogo product="framework" size={28} />
+            <AppLogo product="gateway" />
+            <AppLogo product="gateway" size={28} />
+            <AppLogo product="frank" />
+            <AppLogo product="frank" size={28} />
           </div>
         </div>
       </section>

@@ -13,6 +13,9 @@ import {
   ViewContainerRef,
 } from '@angular/core';
 import { popover, tooltip } from '@frankframework/ui-styles';
+import { FF_TOOLTIP_PLACEMENT, type TooltipPlacement } from './tooltip-placement';
+
+export type { TooltipPlacement };
 
 let nextId = 0;
 
@@ -133,7 +136,7 @@ export class FfTooltipPanel {
 @Directive({
   selector: '[ff-tooltip]',
   host: {
-    '[attr.aria-describedby]': 'overlayRef ? id : null',
+    '[attr.aria-describedby]': 'overlayRef && describes() ? id : null',
     '(mouseenter)': 'hoverStart()',
     '(mouseleave)': 'hide()',
     '(focusin)': 'focusIn()',
@@ -144,8 +147,8 @@ export class FfTooltipPanel {
 export class FfTooltip implements OnDestroy {
   /** The hint. Keep it to a few words; it is not read on touch screens. */
   readonly text = input.required<string>({ alias: 'ff-tooltip' });
-  /** Default: `top`. */
-  readonly placement = input<'top' | 'bottom'>('top');
+  /** Default: `top`, or what the host component sets (`right` in the app rail). */
+  readonly placement = input<TooltipPlacement>(inject(FF_TOOLTIP_PLACEMENT, { optional: true }) ?? 'top');
 
   private readonly overlay = inject(Overlay);
   private readonly element = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -169,15 +172,20 @@ export class FfTooltip implements OnDestroy {
     this.overlayRef = null;
   }
 
+  /** Not when it repeats the element's name (an icon button's label): screen readers would say it twice. */
+  protected describes(): boolean {
+    return this.element.nativeElement.getAttribute('aria-label') !== this.text();
+  }
+
   private show(): void {
     if (this.overlayRef) return;
     const above = { originX: 'center', originY: 'top', overlayX: 'center', overlayY: 'bottom', offsetY: -6 } as const;
     const below = { originX: 'center', originY: 'bottom', overlayX: 'center', overlayY: 'top', offsetY: 6 } as const;
+    const right = { originX: 'end', originY: 'center', overlayX: 'start', overlayY: 'center', offsetX: 6 } as const;
+    const left = { originX: 'start', originY: 'center', overlayX: 'end', overlayY: 'center', offsetX: -6 } as const;
+    const positions = { top: [above, below], bottom: [below, above], right: [right, left] }[this.placement()];
     const ref = this.overlay.create({
-      positionStrategy: this.overlay
-        .position()
-        .flexibleConnectedTo(this.element)
-        .withPositions(this.placement() === 'top' ? [above, below] : [below, above]),
+      positionStrategy: this.overlay.position().flexibleConnectedTo(this.element).withPositions(positions),
       // Follows the element when the page scrolls (focusing it can scroll it into view), like React Aria.
       scrollStrategy: this.overlay.scrollStrategies.reposition(),
     });

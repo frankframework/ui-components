@@ -44,7 +44,7 @@ export interface TooltipProps {
   /** The hint. Keep it to a few words; it is not read on touch screens. */
   content: string;
   /** Default: `top`. */
-  placement?: 'top' | 'bottom';
+  placement?: 'top' | 'bottom' | 'right';
   /** One focusable element, like an IconButton. */
   children: ReactElement;
 }
@@ -75,18 +75,21 @@ export function Tooltip({ content, placement = 'top', children }: TooltipProps) 
   // The focusable element inside is described by the tooltip while it shows.
   useEffect(() => {
     const target = wrapper.current?.firstElementChild;
-    if (!open || !target) return;
+    // Not when it repeats the element's name (an icon button's label): screen readers would say it twice.
+    if (!open || !target || target.getAttribute('aria-label') === content) return;
     const before = target.getAttribute('aria-describedby');
     target.setAttribute('aria-describedby', [before, id].filter(Boolean).join(' '));
     return () => {
       if (before) target.setAttribute('aria-describedby', before);
       else target.removeAttribute('aria-describedby');
     };
-  }, [open, id]);
+  }, [open, id, content]);
 
   // React Aria only positions and renders it: open state and events are ours, the same as in Angular.
+  // The element is not inside TooltipTrigger: that would hand its own props (aria-describedby) to a
+  // React Aria Link.
   return (
-    <TooltipTrigger isOpen={open}>
+    <>
       <span
         ref={wrapper}
         className="inline-flex"
@@ -106,9 +109,11 @@ export function Tooltip({ content, placement = 'top', children }: TooltipProps) 
       >
         {children}
       </span>
-      <AriaTooltip triggerRef={wrapper} isOpen={open} offset={6} placement={placement} className={tooltip()}>
-        <span id={id}>{content}</span>
-      </AriaTooltip>
-    </TooltipTrigger>
+      <TooltipTrigger isOpen={open}>
+        <AriaTooltip triggerRef={wrapper} isOpen={open} offset={6} placement={placement} className={tooltip()}>
+          <span id={id}>{content}</span>
+        </AriaTooltip>
+      </TooltipTrigger>
+    </>
   );
 }

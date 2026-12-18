@@ -152,6 +152,8 @@
   --text-color-on-action: var(--ff-color-text-onAction);
   --text-color-link: var(--ff-color-text-link);
   --text-color-nav-selected: var(--ff-color-nav-selected-fg);
+  /* Text on the yellow brand colour: dark in both themes. */
+  --text-color-on-brand: var(--ff-color-neutral-900);
   --text-color-success: var(--ff-color-status-success-fg);
   --text-color-success-solid: var(--ff-color-status-success-solid);
   --text-color-warning: var(--ff-color-status-warning-fg);

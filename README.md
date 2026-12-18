@@ -59,6 +59,7 @@ landing pages (larger controls, Poppins headings).
 | Menus & dialogs   | Dropdown menu, Modal, Popover, Tooltip                                                                          |
 | Data display      | Card, Key-value list, Table (sorting, row details, yes/no mark), Filter toolbar, Tabs, Pagination               |
 | Environments      | Env chip, Env stripe, Env switcher, Env summary                                                                 |
+| App shell         | App layout, App rail, Sidebar, Nav item, Breadcrumb, Page header, App logo                                      |
 
 All of them are on the playground page (see below), in every variant and state. How they behave, and why the
 two frameworks behave the same: [ADR 0003](docs/adr/0003-interaction-behaviour.md).

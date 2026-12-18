@@ -1,3 +1,4 @@
+export * from './app-shell/app-shell';
 export * from './banner/page-banner';
 export * from './button/button';
 export * from './card/card';
@@ -23,6 +24,8 @@ export * from './tabs/tabs';
 export * from './text-field/text-field';
 export * from './toast/toast';
 export type {
+  AppLogoProduct,
+  AppLogoSize,
   BannerIssueSeverity,
   BannerTone,
   CheckMarkValue,

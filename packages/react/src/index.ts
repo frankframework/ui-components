@@ -1,3 +1,4 @@
+export * from './app-shell/AppShell.js';
 export * from './banner/PageBanner.js';
 export * from './button/Button.js';
 export * from './card/Card.js';

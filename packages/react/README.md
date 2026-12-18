@@ -31,4 +31,17 @@ import { Button, FormField, TextInput } from '@frankframework/ui-react';
 Native elements pass every native prop through; form controls work controlled and uncontrolled. Each
 component's source starts with a usage example.
 
+### Links and the router
+
+Nav items, rail items and breadcrumb links are React Aria links. To let them navigate with your router instead of
+reloading the page, wrap the app in React Aria's `RouterProvider` once
+([how, per router](https://react-spectrum.adobe.com/react-aria/routing.html)). Mark the current page with
+`current`:
+
+```tsx
+<NavItem href="/certificates" current={pathname === '/certificates'}>
+  <ShieldCheck /> Certificates
+</NavItem>
+```
+
 More: https://github.com/frankframework/ui-components

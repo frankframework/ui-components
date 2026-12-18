@@ -522,6 +522,83 @@
 
   <section class="flex flex-col gap-4">
     <header class="flex flex-col gap-1">
+      <h2 class="font-heading text-title-section">App shell</h2>
+      <p class="text-body text-secondary">
+        The frame of an app: the env stripe, the app rail with the main sections (their names show as tooltips), the
+        sidebar with the pages of the current app, and the page header. Below 1024px the sidebar starts closed and opens
+        over the page.
+      </p>
+    </header>
+    <div id="app-shell" class="h-[600px] w-[896px] overflow-hidden rounded-lg border border-default">
+      <ff-app-layout environment="test">
+        <ff-app-rail>
+          <a rail-brand href="#app-shell" aria-label="Home"><ff-app-logo product="frank" /></a>
+          <a ff-rail-item label="Applications" href="#app-shell" current><svg lucideLayoutGrid></svg></a>
+          <a ff-rail-item label="Monitoring" href="#app-shell"><svg lucideActivity></svg></a>
+          <a ff-rail-item label="Settings" href="#app-shell"><svg lucideSettings></svg></a>
+          <ff-sidebar-toggle rail-bottom />
+          <button rail-bottom ff-rail-item label="Log out"><svg lucideLogOut></svg></button>
+        </ff-app-rail>
+        <ff-sidebar>
+          <a ff-sidebar-back href="#app-shell">Applications</a>
+          <ff-sidebar-app name="Documenten2Archief" />
+          <hr ff-sidebar-divider />
+          <nav ff-sidebar-nav label="Application">
+            <a ff-nav-item href="#app-shell" current><svg lucideLayers></svg>Environments</a>
+            <a ff-nav-item href="#app-shell"><svg lucideKeyRound></svg>Secret aliases</a>
+            <a ff-nav-item href="#app-shell"><svg lucideShieldCheck></svg>Certificates</a>
+            <a ff-nav-item href="#app-shell"><svg lucideSlidersHorizontal></svg>Properties</a>
+            <a ff-nav-item href="#app-shell"><svg lucideFileCode></svg>Configurations</a>
+            <a ff-nav-item href="#app-shell"><svg lucideSettings></svg>Settings</a>
+          </nav>
+        </ff-sidebar>
+        <div class="flex flex-col gap-6 p-8">
+          <ff-page-header title="Test">
+            <nav ff-breadcrumb>
+              <li ff-breadcrumb-item><a ff-breadcrumb-link href="#app-shell">Applications</a></li>
+              <li ff-breadcrumb-item><a ff-breadcrumb-link href="#app-shell">Documenten2Archief</a></li>
+              <li ff-breadcrumb-item current>Test</li>
+            </nav>
+            <ff-env-chip header-before environment="test" size="md" />
+            <ff-status-badge header-after status="needs-attention" size="md" />
+            <button header-actions ff-button variant="secondary"><svg lucideRotateCcw></svg>Restart</button>
+            <button header-actions ff-button variant="secondary">Console<svg lucideExternalLink></svg></button>
+          </ff-page-header>
+          <div
+            ff-env-summary
+            class="rounded-lg border border-default bg-surface"
+            environment="test"
+            status="needs-attention"
+          >
+            <div ff-env-version label="Configuration">1.1.0</div>
+            <div ff-env-version label="Framework">10.3</div>
+          </div>
+        </div>
+      </ff-app-layout>
+    </div>
+    <div id="page-headers" class="flex w-[896px] flex-col gap-8 p-1">
+      <ff-page-header title="Applications" description="2 applications">
+        <button header-actions ff-button><svg lucidePlus></svg>Create application</button>
+      </ff-page-header>
+      <ff-page-header title="Documenten2Archief" description="Frank!Framework">
+        <nav ff-breadcrumb>
+          <li ff-breadcrumb-item><a ff-breadcrumb-link href="#page-headers">Applications</a></li>
+          <li ff-breadcrumb-item current>Documenten2Archief</li>
+        </nav>
+      </ff-page-header>
+      <div class="flex items-center gap-3">
+        <ff-app-logo product="framework" />
+        <ff-app-logo product="framework" size="28" />
+        <ff-app-logo product="gateway" />
+        <ff-app-logo product="gateway" size="28" />
+        <ff-app-logo product="frank" />
+        <ff-app-logo product="frank" size="28" />
+      </div>
+    </div>
+  </section>
+
+  <section class="flex flex-col gap-4">
+    <header class="flex flex-col gap-1">
       <h2 class="font-heading text-title-section">Menus, dialogs and hints</h2>
       <p class="text-body text-secondary">
         A dropdown menu lists actions; a modal asks for input or confirmation on top of the page; a popover shows

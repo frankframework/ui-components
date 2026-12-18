@@ -51,3 +51,4 @@ does not load them twice.
 
 - **App logo** (#16): the wordmark uses Gilroy, a commercial font. The logo should be delivered as an SVG with
   the text converted to outlines, so apps don't need the font. That needs the designer and a licence check.
+  Until then the App logo component draws the wordmark in Inter Bold, so it only changes inside the component.

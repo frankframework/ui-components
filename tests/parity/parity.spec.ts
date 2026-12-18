@@ -133,6 +133,7 @@ for (const theme of themes) {
         'tabs',
         'environments',
         'comboboxes',
+        'page-headers',
       ]) {
         test(`${section} look identical`, async ({ browser }, testInfo) => {
           const shots: Record<string, Buffer> = {};
@@ -145,6 +146,40 @@ for (const theme of themes) {
           await expectIdentical(testInfo, `${section}-${label}`, shots['react']!, shots['angular']!);
         });
       }
+
+      test('app shell looks identical, with a tooltip on the rail', async ({ browser }, testInfo) => {
+        const shots: Record<string, Buffer> = {};
+        for (const [name, url] of Object.entries(apps)) {
+          // Wide enough for the sidebar to sit next to the page.
+          const page = await browser.newPage({ viewport: { width: 1280, height: 1200 } });
+          await open(page, `${url}${query}`);
+          const shell = page.locator('#app-shell');
+          await alignToWholePixel(page, '#app-shell');
+          // Keyboard focus shows the tooltip at once (hover waits half a second).
+          await shell.getByRole('link', { name: 'Home' }).focus();
+          await page.keyboard.press('Tab');
+          await page.getByRole('tooltip').waitFor();
+          shots[name] = await shell.screenshot({ animations: 'disabled' });
+          await page.close();
+        }
+        await expectIdentical(testInfo, `app-shell-${label}`, shots['react']!, shots['angular']!);
+      });
+
+      test('narrow app shell with the sidebar open looks identical', async ({ browser }, testInfo) => {
+        const shots: Record<string, Buffer> = {};
+        for (const [name, url] of Object.entries(apps)) {
+          const page = await browser.newPage({ viewport: { width: 1000, height: 1200 } });
+          await open(page, `${url}${query}`);
+          const shell = page.locator('#app-shell');
+          await alignToWholePixel(page, '#app-shell');
+          await shell.getByRole('button', { name: 'Show sidebar' }).click();
+          await page.mouse.move(0, 0);
+          await expect(shell.getByRole('navigation', { name: 'Application' })).toBeVisible();
+          shots[name] = await shell.screenshot({ animations: 'disabled' });
+          await page.close();
+        }
+        await expectIdentical(testInfo, `app-shell-narrow-${label}`, shots['react']!, shots['angular']!);
+      });
 
       test('keyboard focus on checkbox, radio, toggle and segment looks identical', async ({ browser }, testInfo) => {
         const shots: Record<string, Buffer> = {};
@@ -555,6 +590,81 @@ for (const [name, url] of Object.entries(apps)) {
     test('icon buttons have a name', async ({ page }) => {
       await open(page, url);
       await expect(page.locator('#icon-buttons').getByRole('button', { name: 'Settings' })).toHaveCount(12);
+    });
+  });
+
+  test.describe(`${name}: app shell`, () => {
+    test('has landmarks, a heading and marks the current page', async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 1200 });
+      await open(page, url);
+      const shell = page.locator('#app-shell');
+      await expect(shell.getByRole('navigation', { name: 'Main' }).getByRole('link')).toHaveCount(3);
+      await expect(shell.getByRole('link', { name: 'Applications', exact: true }).first()).toHaveAttribute(
+        'aria-current',
+        'page',
+      );
+      const sidebarNav = shell.getByRole('navigation', { name: 'Application' });
+      await expect(sidebarNav.getByRole('link')).toHaveCount(6);
+      await expect(sidebarNav.getByRole('link', { name: 'Environments' })).toHaveAttribute('aria-current', 'page');
+      await expect(sidebarNav.getByRole('link', { name: 'Certificates' })).not.toHaveAttribute('aria-current');
+      const crumbs = shell.getByRole('navigation', { name: 'Breadcrumb' });
+      await expect(crumbs.getByRole('listitem')).toHaveCount(3);
+      await expect(crumbs.locator('[aria-current=page]')).toHaveText('Test');
+      await expect(shell.getByRole('heading', { level: 1, name: 'Test' })).toBeVisible();
+      await expect(shell.getByRole('main')).toBeVisible();
+    });
+
+    test('a rail item shows its name as a tooltip, without repeating it as a description', async ({ page }) => {
+      await open(page, url);
+      const shell = page.locator('#app-shell');
+      const item = shell.getByRole('link', { name: 'Monitoring' });
+      await item.hover();
+      await expect(page.getByRole('tooltip')).toHaveText('Monitoring');
+      await expect(item).not.toHaveAttribute('aria-describedby');
+      await page.mouse.move(0, 0);
+      await expect(page.getByRole('tooltip')).toHaveCount(0);
+    });
+
+    test('the toggle hides and shows the sidebar next to the page', async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 1200 });
+      await open(page, url);
+      const shell = page.locator('#app-shell');
+      const sidebarNav = shell.getByRole('navigation', { name: 'Application' });
+      await expect(sidebarNav).toBeVisible();
+      await shell.getByRole('button', { name: 'Hide sidebar' }).click();
+      await expect(sidebarNav).toBeHidden();
+      const toggle = shell.getByRole('button', { name: 'Show sidebar' });
+      await expect(toggle).toHaveAttribute('aria-controls', /.+/);
+      await toggle.click();
+      await expect(sidebarNav).toBeVisible();
+      // Next to the page, a click on the page leaves it open.
+      await shell.getByRole('main').click({ position: { x: 300, y: 400 } });
+      await expect(sidebarNav).toBeVisible();
+    });
+
+    test('on a narrow screen the sidebar opens over the page and closes again', async ({ page }) => {
+      await page.setViewportSize({ width: 1000, height: 1200 });
+      await open(page, url);
+      const shell = page.locator('#app-shell');
+      const sidebarNav = shell.getByRole('navigation', { name: 'Application' });
+      await expect(sidebarNav).toBeHidden();
+      const show = shell.getByRole('button', { name: 'Show sidebar' });
+      await show.click();
+      await expect(sidebarNav).toBeVisible();
+      // Escape closes it and gives focus back to the toggle.
+      await sidebarNav.getByRole('link', { name: 'Properties' }).focus();
+      await page.keyboard.press('Escape');
+      await expect(sidebarNav).toBeHidden();
+      await expect(show).toBeFocused();
+      // A link in it closes it.
+      await show.click();
+      await sidebarNav.getByRole('link', { name: 'Certificates' }).click();
+      await expect(sidebarNav).toBeHidden();
+      // So does a click on the page.
+      await show.click();
+      await expect(sidebarNav).toBeVisible();
+      await shell.getByRole('main').click({ position: { x: 600, y: 400 } });
+      await expect(sidebarNav).toBeHidden();
     });
   });
 

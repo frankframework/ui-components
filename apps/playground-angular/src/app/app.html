@@ -91,6 +91,36 @@
 
   <section class="flex flex-col gap-4">
     <header class="flex flex-col gap-1">
+      <h2 class="font-heading text-title-section">Combobox</h2>
+      <p class="text-body text-secondary">
+        Picks one value from a long list: type to filter it, or open the whole list with the arrow keys or the chevron.
+        Emptying the field clears the choice; other text goes back to the chosen option when you leave.
+      </p>
+    </header>
+    <div id="comboboxes" class="grid w-[760px] grid-cols-3 gap-4 p-1">
+      <div class="flex flex-col gap-1.5">
+        <span class="text-label text-secondary">Empty</span>
+        <ff-combobox
+          id="combobox-empty"
+          aria-label="Application"
+          placeholder="Search applications…"
+          [options]="applications"
+          [(value)]="application"
+        />
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <span class="text-label text-secondary">Filled</span>
+        <ff-combobox aria-label="Application" [options]="applications" value="ladybug" />
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <span class="text-label text-secondary">Disabled</span>
+        <ff-combobox aria-label="Application" [options]="applications" value="ladybug" disabled />
+      </div>
+    </div>
+  </section>
+
+  <section class="flex flex-col gap-4">
+    <header class="flex flex-col gap-1">
       <h2 class="font-heading text-title-section">Text fields</h2>
       <p class="text-body text-secondary">
         Text input, textarea and select inside a form field, with a label, help text and an error message. The field

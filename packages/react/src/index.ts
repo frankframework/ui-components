@@ -3,6 +3,7 @@ export * from './button/Button.js';
 export * from './card/Card.js';
 export * from './choice/Checkbox.js';
 export * from './choice/RadioGroup.js';
+export * from './combobox/ComboBox.js';
 export * from './environment/Environment.js';
 export * from './feedback/Feedback.js';
 export * from './file-upload/FileUpload.js';

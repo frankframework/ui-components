@@ -51,6 +51,7 @@ import {
   type TagTone,
   type ToastStatus,
   Checkbox,
+  ComboBox,
   FormField,
   IconButton,
   RadioGroup,
@@ -87,6 +88,16 @@ const iconVariants: { value: IconButtonVariant; label: string }[] = [
   { value: 'outline', label: 'Outline' },
   { value: 'danger', label: 'Danger' },
   { value: 'primary', label: 'Primary' },
+];
+const applications: SelectOption[] = [
+  { value: 'bewaarbrug', label: 'Bewaarbrug' },
+  { value: 'documenten2archief', label: 'Documenten2Archief' },
+  { value: 'frank-console', label: 'Frank!Console' },
+  { value: 'frank-flow', label: 'Frank!Flow' },
+  { value: 'ipaas-dat', label: 'iPaaS DAT' },
+  { value: 'ladybug', label: 'Ladybug' },
+  { value: 'legacy-app', label: 'Legacy app', disabled: true },
+  { value: 'zaakbrug', label: 'ZaakBrug' },
 ];
 const environments: SelectOption[] = [
   { value: 'test', label: 'Test' },
@@ -229,6 +240,7 @@ export function App() {
   }
 
   const [range, setRange] = useState<string | null>('15m');
+  const [application, setApplication] = useState<string | null>(null);
   const [query, setQuery] = useState('');
   const [environmentFilter, setEnvironmentFilter] = useState<string | null>('all');
   const [updated, setUpdated] = useState<string | null>('24h');
@@ -346,6 +358,36 @@ export function App() {
           <div className="flex flex-col gap-1.5">
             <span className="text-label text-secondary">Disabled</span>
             <Select id="select-disabled" aria-label="Time range" options={ranges} value="1h" disabled />
+          </div>
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-4">
+        <header className="flex flex-col gap-1">
+          <h2 className="font-heading text-title-section">Combobox</h2>
+          <p className="text-body text-secondary">
+            Picks one value from a long list: type to filter it, or open the whole list with the arrow keys or the
+            chevron. Emptying the field clears the choice; other text goes back to the chosen option when you leave.
+          </p>
+        </header>
+        <div id="comboboxes" className="grid w-[760px] grid-cols-3 gap-4 p-1">
+          <div className="flex flex-col gap-1.5">
+            <span className="text-label text-secondary">Empty</span>
+            <ComboBox
+              aria-label="Application"
+              placeholder="Search applications…"
+              options={applications}
+              value={application}
+              onChange={setApplication}
+            />
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <span className="text-label text-secondary">Filled</span>
+            <ComboBox aria-label="Application" options={applications} defaultValue="ladybug" />
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <span className="text-label text-secondary">Disabled</span>
+            <ComboBox aria-label="Application" options={applications} defaultValue="ladybug" disabled />
           </div>
         </div>
       </section>

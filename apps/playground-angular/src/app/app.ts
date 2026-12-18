@@ -64,6 +64,7 @@ import {
   type TagTone,
   type ToastStatus,
   FfCheckbox,
+  FfCombobox,
   FfFormField,
   FfIconButton,
   FfRadioGroup,
@@ -140,6 +141,7 @@ interface Secret {
     LucideInbox,
     LucideUpload,
     FfCheckbox,
+    FfCombobox,
     FfFormField,
     FfIconButton,
     FfRadioGroup,
@@ -170,6 +172,17 @@ export class App {
     { value: '7d', label: 'Last 7 days', disabled: true },
   ];
   protected readonly range = signal<string | null>('15m');
+  protected readonly applications: SelectOption[] = [
+    { value: 'bewaarbrug', label: 'Bewaarbrug' },
+    { value: 'documenten2archief', label: 'Documenten2Archief' },
+    { value: 'frank-console', label: 'Frank!Console' },
+    { value: 'frank-flow', label: 'Frank!Flow' },
+    { value: 'ipaas-dat', label: 'iPaaS DAT' },
+    { value: 'ladybug', label: 'Ladybug' },
+    { value: 'legacy-app', label: 'Legacy app', disabled: true },
+    { value: 'zaakbrug', label: 'ZaakBrug' },
+  ];
+  protected readonly application = signal<string | null>(null);
   protected readonly createdName = new FormControl({ value: 'frank-app', disabled: true });
   protected readonly iconVariants: { value: IconButtonVariant; label: string }[] = [
     { value: 'ghost', label: 'Ghost' },

@@ -31,6 +31,13 @@ This ADR lists those choices, so nobody undoes one by accident.
   focuses without opening it. A disabled control greys out its label, also when an Angular form disables it.
 - **Search:** Escape clears the text; with no text it is left to the page (to close a dialog). The clear
   button is not in the tab order, because Escape does the same.
+- **Combobox:** a text input that filters a list of options; the value is always one of the options.
+  Matching ignores case and accents and finds the text anywhere in the label. While the list is open one
+  option is highlighted (the chosen one, else the first that is not disabled); Enter or Tab picks it. The
+  arrow keys and the chevron open the whole list. The list closes when nothing matches. Escape and leaving
+  the field put back the chosen label; emptying the field clears the choice. React Aria and Angular Aria
+  differ by default (React Aria highlights nothing and picks nothing with Tab; Angular Aria keeps an empty
+  list open), so both are adjusted to this.
 - **Loading button:** shows a spinner, ignores clicks (also Enter, Space and submit), but keeps its colours
   and stays focusable (`aria-disabled`, `aria-busy`) so focus is not lost.
 

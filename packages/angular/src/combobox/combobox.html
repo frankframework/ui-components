@@ -1,0 +1,79 @@
+<div cdkOverlayOrigin #origin="cdkOverlayOrigin" [class]="styles().field()">
+  <input
+    #input
+    ngCombobox
+    #combobox="ngCombobox"
+    (expandedChange)="onExpandedChange($event)"
+    (valueChange)="onType($event)"
+    [disabled]="isDisabled()"
+    [attr.placeholder]="placeholder()"
+    [attr.aria-label]="ariaLabel()"
+    [attr.id]="field?.controlId"
+    [attr.aria-describedby]="field?.describedBy()"
+    [attr.aria-invalid]="field?.invalid() || null"
+    [attr.aria-required]="field?.required() || null"
+    autocomplete="off"
+    [class]="styles().input()"
+    (blur)="onBlur()"
+    (keydown.escape)="revert()"
+    (keydown.enter)="onEnter()"
+    (keydown.tab)="onTab()"
+  />
+  <button
+    type="button"
+    tabindex="-1"
+    aria-label="Show options"
+    [disabled]="isDisabled()"
+    [class]="styles().button()"
+    (mousedown)="$event.preventDefault()"
+    (click)="toggle()"
+  >
+    <svg lucideChevronDown [class]="styles().icon()" aria-hidden="true"></svg>
+  </button>
+</div>
+
+<ng-template ngComboboxPopup [combobox]="combobox">
+  <ng-template
+    cdkConnectedOverlay
+    [cdkConnectedOverlayOrigin]="origin"
+    [cdkConnectedOverlayOpen]="expanded() && shown().length > 0"
+    [cdkConnectedOverlayPositions]="positions"
+    [cdkConnectedOverlayMatchWidth]="true"
+  >
+    <div [class]="styles().popup()">
+      <div
+        ngComboboxWidget
+        ngListbox
+        #listbox="ngListbox"
+        focusMode="activedescendant"
+        selectionMode="explicit"
+        [activeDescendant]="listbox.activeDescendant()"
+        [value]="value() ? [value()!] : []"
+        (valueChange)="onSelect($event)"
+        [class]="styles().list()"
+      >
+        @for (option of shown(); track option.value) {
+          <div
+            ngOption
+            [id]="optionId(option)"
+            [value]="option.value"
+            [label]="option.label"
+            [disabled]="!!option.disabled"
+            [class]="
+              styles().option({
+                active: listbox.activeDescendant() === optionId(option),
+                selected: option.value === value(),
+                disabled: !!option.disabled,
+              })
+            "
+          >
+            {{ option.label }}
+            @if (option.value === value()) {
+              <svg lucideCheck [class]="styles().check()" aria-hidden="true"></svg>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </ng-template>
+</ng-template>

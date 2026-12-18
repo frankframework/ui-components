@@ -53,7 +53,7 @@ landing pages (larger controls, Poppins headings).
 | Group             | Components                                                                                                      |
 | ----------------- | --------------------------------------------------------------------------------------------------------------- |
 | Actions           | Button (icons, loading), Icon button                                                                            |
-| Form controls     | Form field, Text input, Textarea, Select, Search, Checkbox, Radio group, Toggle, Segmented control              |
+| Form controls     | Form field, Text input, Textarea, Select, Combobox, Search, Checkbox, Radio group, Toggle, Segmented control    |
 | Files             | File drop area, File row                                                                                        |
 | Feedback & status | Status badge, Tag, File type tag, Page banner, Grouped page banner, Toast, Progress meter, Empty state, Spinner |
 | Menus & dialogs   | Dropdown menu, Modal, Popover, Tooltip                                                                          |

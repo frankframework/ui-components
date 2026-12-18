@@ -3,6 +3,7 @@ export * from './button/button';
 export * from './card/card';
 export * from './choice/checkbox';
 export * from './choice/radio-group';
+export * from './combobox/combobox';
 export * from './environment/environment';
 export * from './feedback/feedback';
 export * from './file-upload/file-upload';

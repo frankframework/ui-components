@@ -2,6 +2,7 @@ export * from './components/banner.js';
 export * from './components/button.js';
 export * from './components/card.js';
 export * from './components/choice.js';
+export * from './components/combobox.js';
 export * from './components/empty-state.js';
 export * from './components/environment.js';
 export * from './components/file-upload.js';
